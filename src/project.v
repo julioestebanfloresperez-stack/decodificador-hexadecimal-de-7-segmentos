@@ -14,60 +14,42 @@ module tt_um_hex7seg (
     input  wire rst_n
 );
 
-    // Entradas binarias
-    wire A = ui_in[3];
-    wire B = ui_in[2];
-    wire C = ui_in[1];
-    wire D = ui_in[0];
+// Decodificador hexadecimal a 7 segmentos
+    // Display de catodo comun
+    // Salidas activas en alto
 
-    // Salidas de los siete segmentos
-    wire a, b, c, d, e, f, g;
+    function [6:0] decodificar;
+        input [3:0] numero;
+        begin
+            case (numero)
+                4'h0: decodificar = 7'b1111110;
+                4'h1: decodificar = 7'b0110000;
+                4'h2: decodificar = 7'b1101101;
+                4'h3: decodificar = 7'b1111001;
+                4'h4: decodificar = 7'b0110011;
+                4'h5: decodificar = 7'b1011011;
+                4'h6: decodificar = 7'b1011111;
+                4'h7: decodificar = 7'b1110000;
+                4'h8: decodificar = 7'b1111111;
+                4'h9: decodificar = 7'b1111011;
+                4'hA: decodificar = 7'b1110111;
+                4'hB: decodificar = 7'b0011111;
+                4'hC: decodificar = 7'b1001110;
+                4'hD: decodificar = 7'b0111101;
+                4'hE: decodificar = 7'b1001111;
+                4'hF: decodificar = 7'b1000111;
+                default: decodificar = 7'b0000000;
+            endcase
+        end
+    endfunction
 
-    // Segmento a
-    assign a = (B & C) | (A & ~D) |
-               (C & ~A) | (~B & ~D) |
-               (B & D & ~A) |
-               (A & ~B & ~C);
-
-    // Segmento b
-    assign b = (~A & ~B) | (~B & ~D) |
-               (A & D & ~C) |
-               (C & D & ~A) |
-               (~A & ~C & ~D);
-
-    // Segmento c
-    assign c = (A & ~B) | (B & ~A) |
-               (D & ~A) | (D & ~C) |
-               (~A & ~C);
-
-    // Segmento d
-    assign d = (A & ~C) |
-               (B & C & ~D) |
-               (B & D & ~C) |
-               (C & D & ~B) |
-               (~A & ~B & ~D);
-
-    // Segmento e
-    assign e = (A & B) | (A & C) |
-               (C & ~D) | (~B & ~D);
-
-    // Segmento f
-    assign f = (A & C) | (A & ~B) |
-               (B & ~D) | (~C & ~D) |
-               (B & ~A & ~C);
-
-    // Segmento g
-    assign g = (A & D) | (A & ~B) |
-               (C & ~B) | (C & ~D) |
-               (B & ~A & ~C);
-
-    // Orden: a,b,c,d,e,f,g
-    assign uo_out[6:0] = {a,b,c,d,e,f,g};
+    // Salidas del display
+    assign uo_out[6:0] = decodificar(ui_in[3:0]);
 
     // Pin de salida no utilizado
     assign uo_out[7] = 1'b0;
 
-    // Pines bidireccionales sin utilizar
+    // Entradas/salidas bidireccionales no utilizadas
     assign uio_out = 8'b00000000;
     assign uio_oe  = 8'b00000000;
 
