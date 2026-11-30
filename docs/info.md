@@ -17,6 +17,7 @@ Para probar el circuito, se aplican las 16 combinaciones posibles de entrada bin
 
 ## External hardware
 
-- Visualizador de 7 segmentos (cátodo común o ánodo común, según la configuración de salida).
-- 7 resistencias limitadoras de corriente (por ejemplo, de 220 Ω a 330 Ω) conectadas en serie con cada segmento (a–g).
-- 4 interruptores DIP (o pulsadores con resistencias pull-down/pull-up) para introducir los valores binarios A, B, C y D (opcional si se utilizan los interruptores integrados de la placa de pruebas de Tiny Tapeout).
+- 1 visualizador de 7 segmentos de cátodo común (COM a GND).
+- 7 resistencias limitadoras de corriente de 220 Ω, una en serie con cada segmento (a-g).
+- 4 interruptores deslizables (o DIP switches) para introducir los bits D, C, B y A (D es el MSB).
+- Alimentación (VCC) y tierra (GND).
