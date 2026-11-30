@@ -3,7 +3,7 @@ project:
   title:        "decodificador hexadecimal de 7 segmentos"      # Project title
   author:       "julio esteban flores perez"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+  description:  "decodificador hexadecimal de 4 bits a 7 segmentos mediante compuertas logicas"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
