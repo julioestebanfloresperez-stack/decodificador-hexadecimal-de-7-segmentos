@@ -1,40 +1,46 @@
-# SPDX-FileCopyrightText: © 2024 Tiny Tapeout
-# SPDX-License-Identifier: Apache-2.0
-
 import cocotb
-from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
-
+from cocotb.triggers import Timer
 
 @cocotb.test()
 async def test_project(dut):
-    dut._log.info("Start")
 
-    # Set the clock period to 10 us (100 KHz)
-    clock = Clock(dut.clk, 10, unit="us")
-    cocotb.start_soon(clock.start())
-
-    # Reset
-    dut._log.info("Reset")
     dut.ena.value = 1
     dut.ui_in.value = 0
     dut.uio_in.value = 0
-    dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
-    dut.rst_n.value = 1
 
-    dut._log.info("Test project behavior")
+    # Tabla de verdad del display de 7 segmentos
+    valores = {
+        0x0: 0x7E,
+        0x1: 0x30,
+        0x2: 0x6D,
+        0x3: 0x79,
+        0x4: 0x33,
+        0x5: 0x5B,
+        0x6: 0x5F,
+        0x7: 0x70,
+        0x8: 0x7F,
+        0x9: 0x7B,
+        0xA: 0x77,
+        0xB: 0x1F,
+        0xC: 0x4E,
+        0xD: 0x3D,
+        0xE: 0x4F,
+        0xF: 0x47
+    }
 
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
+    # Probar los 16 valores hexadecimales
+    for entrada, salida_esperada in valores.items():
 
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
+        dut.ui_in.value = entrada
 
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
+        await Timer(1, unit="ns")
 
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+        salida = int(dut.uo_out.value) & 0x7F
+
+        assert salida == salida_esperada, (
+            f"Error en entrada {entrada:X}: "
+            f"esperado {salida_esperada:07b}, "
+            f"obtenido {salida:07b}"
+        )
+
+    dut._log.info("Todas las pruebas del decodificador fueron exitosas")
